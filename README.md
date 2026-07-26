@@ -124,7 +124,6 @@ Example:
 
 ## 🎥 Demo Video
 
-Add your Google Drive or YouTube Demo Video Link here.
 
 https://drive.google.com/file/d/1XqnmJXOx4vIiX17ONw7PzVm4BZe9bUhV/view?usp=drivesdk
 
