@@ -126,9 +126,7 @@ Example:
 
 Add your Google Drive or YouTube Demo Video Link here.
 
-Example:
-
-https://drive.google.com/your-demo-video-link
+https://drive.google.com/file/d/1XqnmJXOx4vIiX17ONw7PzVm4BZe9bUhV/view?usp=drivesdk
 
 ---
 
