@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Government School Attendance System
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Background Shapes -->
+
+    <div class="background-circle circle1"></div>
+
+    <div class="background-circle circle2"></div>
+
+    <div class="container">
+
+        <!-- ========================= -->
+        <!-- Header -->
+        <!-- ========================= -->
+
+        <header class="header">
+
+            <div class="header-left">
+
+                <div class="logo">
+
+                    🎓
+
+                </div>
+
+                <div>
+
+                    <h1>
+
+                        Government School Attendance System
+
+                    </h1>
+
+                    <p class="subtitle">
+
+                        Attendance Monitoring &
+                        Dropout Early Warning Dashboard
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-box">
+
+                    <span class="header-label">
+
+                        📅 Today
+
+                    </span>
+
+                    <span id="currentDate">
+
+                    </span>
+
+                </div>
+
+                <div class="header-box">
+
+                    <span class="header-label">
+
+                        🕒 Time
+
+                    </span>
+
+                    <span id="currentTime">
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ========================= -->
+        <!-- Dashboard Title -->
+        <!-- ========================= -->
+
+        <section class="section-title">
+
+            <h2>
+
+                📊 Dashboard Overview
+
+            </h2>
+
+            <p>
+
+                Real-time attendance statistics
+                of all students
+
+            </p>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- Dashboard Cards -->
+        <!-- ========================= -->
+
+        <section class="dashboard">
+
+            <div class="dashboard-card total-card">
+
+                <div class="card-icon">
+
+                    👨‍🎓
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+
+                        Total Students
+
+                    </h3>
+
+                    <h1 id="totalStudents">
+
+                        0
+
+                    </h1>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-card present-card">
+
+                <div class="card-icon">
+
+                    ✅
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+
+                        Present
+
+                    </h3>
+
+                    <h1 id="presentCount">
+
+                        0
+
+                    </h1>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-card absent-card">
+
+                <div class="card-icon">
+
+                    ❌
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+
+                        Absent
+
+                    </h3>
+
+                    <h1 id="absentCount">
+
+                        0
+
+                    </h1>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-card risk-card">
+
+                <div class="card-icon">
+
+                    ⚠️
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+
+                        High Risk
+
+                    </h3>
+
+                    <h1 id="highRiskCount">
+
+                        0
+
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- Main Grid Starts -->
+        <!-- ========================= -->
+
+        <div class="main-grid">
+                        <!-- ====================================== -->
+            <!-- Premium Add Student -->
+            <!-- ====================================== -->
+
+            <div class="card glass-card">
+
+                <div class="card-title">
+
+                    <span class="card-icon-title">
+                        👨‍🎓
+                    </span>
+
+                    <div>
+
+                        <h2>Add Student</h2>
+
+                        <p>
+                            Register a new student into the system
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Student ID</label>
+
+                    <input
+                        type="text"
+                        id="studentIdAdd"
+                        placeholder="Enter Student ID">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Student Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter Student Name">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Class Section</label>
+
+                    <input
+                        type="text"
+                        id="classSection"
+                        placeholder="Example : 10-A">
+
+                </div>
+
+                <button
+                    id="studentBtn"
+                    class="btn-primary"
+                    onclick="addStudent()">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Add Student
+
+                </button>
+
+                <div
+                    id="studentLoading"
+                    class="loading"
+                    style="display:none;">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    Adding Student...
+
+                </div>
+
+                <p id="studentMessage"></p>
+
+            </div>
+
+            <!-- ====================================== -->
+            <!-- Premium Add Attendance -->
+            <!-- ====================================== -->
+
+            <div class="card glass-card">
+
+                <div class="card-title">
+
+                    <span class="card-icon-title">
+                        📅
+                    </span>
+
+                    <div>
+
+                        <h2>Add Attendance</h2>
+
+                        <p>
+                            Record today's attendance
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Student ID</label>
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="Enter Student ID">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Date</label>
+
+                    <input
+                        type="date"
+                        id="date">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Status</label>
+
+                    <select id="status">
+
+                        <option value="">
+                            Select Status
+                        </option>
+
+                        <option value="Present">
+                            ✅ Present
+                        </option>
+
+                        <option value="Absent">
+                            ❌ Absent
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    id="addBtn"
+                    class="btn-success"
+                    onclick="addAttendance()">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Save Attendance
+
+                </button>
+
+                <div
+                    id="loading"
+                    class="loading"
+                    style="display:none;">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    Saving Attendance...
+
+                </div>
+
+                <p id="message"></p>
+
+            </div>
+
+        </div>
+
+        <!-- Main Grid Ends -->
+                 <!-- ====================================== -->
+        <!-- Premium Search Student -->
+        <!-- ====================================== -->
+
+        <div class="card glass-card search-card">
+
+            <div class="card-title">
+
+                <span class="card-icon-title">
+
+                    🔍
+
+                </span>
+
+                <div>
+
+                    <h2>
+
+                        Search Student
+
+                    </h2>
+
+                    <p>
+
+                        Search attendance records by student name
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔎 Enter Student Name">
+
+                <button
+                    class="btn-search"
+                    onclick="searchStudent()">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ====================================== -->
+        <!-- Premium Attendance Records -->
+        <!-- ====================================== -->
+
+        <div class="card glass-card">
+
+            <div class="table-header">
+
+                <div>
+
+                    <h2>
+
+                        📋 Attendance Records
+
+                    </h2>
+
+                    <p>
+
+                        Student Attendance Monitoring Report
+
+                    </p>
+
+                </div>
+
+                <div class="table-badge">
+
+                    Live Data
+
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table id="attendanceTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student ID</th>
+
+                            <th>Name</th>
+
+                            <th>Class</th>
+
+                            <th>Date</th>
+
+                            <th>Status</th>
+
+                            <th>Attendance %</th>
+
+                            <th>Warning</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="attendanceBody">
+
+                        <!-- Data loaded using JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- ====================================== -->
+        <!-- Premium Footer -->
+        <!-- ====================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                <h3>
+
+                    🎓 Government School Attendance System
+
+                </h3>
+
+                <p>
+
+                    Attendance Monitoring & Dropout Early Warning Dashboard
+
+                </p>
+
+            </div>
+
+            <div class="footer-right">
+
+                <p>
+
+                    Developed using HTML • CSS • JavaScript • Node.js • Express • MongoDB
+
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
